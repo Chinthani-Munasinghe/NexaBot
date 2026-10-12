@@ -1,0 +1,15 @@
+# NexaBot – Offline Python Assistant
+#
+# NO THIRD-PARTY DEPENDENCIES REQUIRED!
+#
+# This project is built 100% using the Python 3 Standard Library:
+#   - tkinter / ttk (Desktop Graphical User Interface)
+#   - json (Local Knowledge Base and Conversation Storage)
+#   - datetime (Live Clock and Calendar System)
+#   - ast (Safe Abstract Syntax Tree Math Parser - No eval())
+#   - re (Regular Expressions for NLP & pattern matching)
+#   - random (Randomized conversational response variation)
+#   - pathlib (Cross-platform filesystem path resolution)
+#   - logging & argparse (Diagnostics and CLI mode)
+#
+# Requires: Python 3.8+ (Python 3.12+ recommended)

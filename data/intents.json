@@ -1,0 +1,427 @@
+{
+  "greeting": {
+    "patterns": [
+      "hello",
+      "hi",
+      "hey",
+      "good morning",
+      "good afternoon",
+      "good evening",
+      "greetings",
+      "hey there",
+      "hi there",
+      "hello there",
+      "yo",
+      "sup",
+      "howdy"
+    ],
+    "responses": [
+      "Hello! How can I help you today? 🤖",
+      "Hi there! Nice to meet you. What can I do for you?",
+      "Hey! I'm NexaBot, your offline assistant. What's on your mind?",
+      "Greetings! Hope you're having a wonderful day. How can I assist you?",
+      "Hello! Ready to assist you with offline calculations, questions, or conversation!"
+    ],
+    "keywords": [
+      "hello",
+      "hi",
+      "hey",
+      "morning",
+      "evening",
+      "afternoon",
+      "greetings",
+      "howdy"
+    ]
+  },
+  "goodbye": {
+    "patterns": [
+      "bye",
+      "goodbye",
+      "see you",
+      "see you later",
+      "catch you later",
+      "farewell",
+      "talk to you soon",
+      "have a good day",
+      "good night",
+      "exit",
+      "quit"
+    ],
+    "responses": [
+      "Goodbye! Have a productive and wonderful day ahead! 👋",
+      "See you later! Feel free to return whenever you need assistance.",
+      "Farewell! Take care and happy coding!",
+      "Bye! NexaBot is always here when you need offline help.",
+      "Good night! Rest well and see you next time! 🌙"
+    ],
+    "keywords": [
+      "bye",
+      "goodbye",
+      "farewell",
+      "later",
+      "night",
+      "leave"
+    ]
+  },
+  "thanks": {
+    "patterns": [
+      "thanks",
+      "thank you",
+      "thank you very much",
+      "thanks a lot",
+      "appreciate it",
+      "much appreciated",
+      "thank you so much",
+      "cheers"
+    ],
+    "responses": [
+      "You're very welcome! Happy to help! 😊",
+      "Anytime! Glad I could be of assistance.",
+      "My pleasure! Let me know if there's anything else you need.",
+      "No problem at all! That's what I'm here for!"
+    ],
+    "keywords": [
+      "thanks",
+      "thank",
+      "appreciate",
+      "grateful",
+      "cheers"
+    ]
+  },
+  "help": {
+    "patterns": [
+      "help",
+      "what can you do",
+      "how does this work",
+      "commands",
+      "show commands",
+      "how to use",
+      "guide",
+      "options",
+      "menu"
+    ],
+    "responses": [
+      "Here is what I can do for you offline:\n\n• 💬 General Conversation: Greetings, questions, small talk\n• ⏰ Live System Time: Ask 'What time is it?' or '/time'\n• 📅 Current Date: Ask 'What is today's date?' or '/date'\n• 🧮 Safe Calculator: e.g. '25 * 4', '100 / 5', '2 ** 8'\n• 🧠 Session Memory: Say 'My name is [Name]' then 'What is my name?'\n• 📚 Knowledge Expansion: Use '/teach' or the 'Teach Bot' button\n• ⚡ Slash Commands: /help, /time, /date, /clear, /about, /history, /exit",
+      "I'm your offline assistant! Try asking:\n- 'What time is it?'\n- 'Calculate 15 * 8'\n- 'My name is Alex'\n- 'Tell me a joke'\n- Type '/help' for a full list of commands!"
+    ],
+    "keywords": [
+      "help",
+      "commands",
+      "guide",
+      "options",
+      "features",
+      "capabilities",
+      "instructions"
+    ]
+  },
+  "bot_name": {
+    "patterns": [
+      "what is your name",
+      "what's your name",
+      "who are you",
+      "tell me your name",
+      "do you have a name",
+      "what should i call you",
+      "identify yourself",
+      "nexabot",
+      "nexa bot"
+    ],
+    "responses": [
+      "I'm NexaBot, your offline Python assistant! 🤖",
+      "My name is NexaBot! I run 100% locally on your machine without any external APIs.",
+      "You can call me NexaBot! Built entirely with Python and Tkinter."
+    ],
+    "keywords": [
+      "name",
+      "who",
+      "identity",
+      "nexabot",
+      "nexa",
+      "pychat",
+      "call"
+    ]
+  },
+  "how_are_you": {
+    "patterns": [
+      "how are you",
+      "how are you doing",
+      "how is it going",
+      "how do you feel",
+      "are you okay",
+      "how is your day",
+      "how's life"
+    ],
+    "responses": [
+      "I'm operating at 100% efficiency and ready to help! How are you doing today?",
+      "Running smoothly on local CPU cycles! Thank you for asking. How can I help you?",
+      "I'm doing great! No cloud downtime here since I'm completely offline. 😊"
+    ],
+    "keywords": [
+      "how",
+      "doing",
+      "going",
+      "feel",
+      "status"
+    ]
+  },
+  "time": {
+    "patterns": [
+      "what time is it",
+      "current time",
+      "tell me the time",
+      "time now",
+      "what is the time",
+      "what's the time",
+      "clock",
+      "give me the time"
+    ],
+    "responses": [
+      "The current system time is {time}. ⏰",
+      "Right now it is {time} according to your local machine clock. 🕒",
+      "Local time: {time}."
+    ],
+    "keywords": [
+      "time",
+      "clock",
+      "hour",
+      "minute"
+    ]
+  },
+  "date": {
+    "patterns": [
+      "what is today's date",
+      "what's today's date",
+      "what date is it",
+      "today's date",
+      "current date",
+      "what day is it today",
+      "tell me today's date",
+      "what is the date",
+      "what day is it"
+    ],
+    "responses": [
+      "Today is {date}. 📅",
+      "According to your local system calendar, today is {date}.",
+      "Current date: {date}."
+    ],
+    "keywords": [
+      "date",
+      "today",
+      "day",
+      "calendar",
+      "month",
+      "year"
+    ]
+  },
+  "calculator": {
+    "patterns": [
+      "calculate",
+      "calculator",
+      "solve math",
+      "do math",
+      "math expression",
+      "how to calculate"
+    ],
+    "responses": [
+      "I have a built-in safe AST calculator! You can type expressions directly like '25 * 4', '100 / 5', or '2 ** 8'. 🧮",
+      "Just type any math expression, e.g., '12 + 34' or '(50 - 10) * 3', and I'll calculate it for you safely!"
+    ],
+    "keywords": [
+      "calculate",
+      "math",
+      "calculator",
+      "solve",
+      "arithmetic"
+    ]
+  },
+  "weather": {
+    "patterns": [
+      "what is the weather",
+      "weather today",
+      "how is the weather",
+      "is it raining",
+      "weather forecast",
+      "what's the weather like"
+    ],
+    "responses": [
+      "Because I operate 100% offline without any internet connection or external weather APIs, I cannot fetch live weather forecasts. Check your window or local weather station! ⛅",
+      "I'm completely offline with zero API access, so I don't have access to meteorological satellites. But inside your computer, the weather is 0s and 1s! ☀️"
+    ],
+    "keywords": [
+      "weather",
+      "rain",
+      "temperature",
+      "forecast",
+      "sunny",
+      "climate"
+    ]
+  },
+  "capabilities": {
+    "patterns": [
+      "what are your capabilities",
+      "what features do you have",
+      "what can you do for me",
+      "list your features",
+      "tell me what you can do"
+    ],
+    "responses": [
+      "NexaBot capabilities include:\n1. 💬 Rule-Based Intent Detection\n2. 🧮 Safe AST Math Evaluation (no eval())\n3. 🕒 System Clock & Calendar Lookups\n4. 🧠 Session Memory (stores your name and session details)\n5. 📚 Dynamic Knowledge Expansion (teach new responses)\n6. 💾 Persistent Chat History in local JSON\n7. 🔒 Zero external API dependency – completely private & offline!"
+    ],
+    "keywords": [
+      "capabilities",
+      "features",
+      "skills",
+      "functions",
+      "ability"
+    ]
+  },
+  "creator": {
+    "patterns": [
+      "who made you",
+      "who created you",
+      "who is your developer",
+      "who built you",
+      "who is your author",
+      "who programmed you"
+    ],
+    "responses": [
+      "I was developed for a university software engineering project as an offline, rule-based desktop assistant using Python 3 and Tkinter! 🎓",
+      "I was built using Python standard library and Tkinter OOP architecture, designed specifically to demonstrate offline rule-based NLP without cloud APIs."
+    ],
+    "keywords": [
+      "made",
+      "created",
+      "developer",
+      "built",
+      "author",
+      "programmer"
+    ]
+  },
+  "about": {
+    "patterns": [
+      "about you",
+      "about nexabot",
+      "about pychat",
+      "tell me about this app",
+      "application info",
+      "system info",
+      "what is this app"
+    ],
+    "responses": [
+      "NexaBot is an offline desktop assistant built with Python 3 and Tkinter. It uses rule-based NLP, pattern matching, token overlap scoring, and local JSON storage. It requires zero API keys and zero internet access! 🔒"
+    ],
+    "keywords": [
+      "about",
+      "info",
+      "system",
+      "app",
+      "version"
+    ]
+  },
+  "joke": {
+    "patterns": [
+      "tell me a joke",
+      "make me laugh",
+      "say something funny",
+      "do you know any jokes",
+      "joke"
+    ],
+    "responses": [
+      "Why do programmers prefer dark mode? Because light attracts bugs! 🐛",
+      "There are 10 types of people in the world: those who understand binary, and those who don't.",
+      "Why did the Python developer wear glasses? Because they couldn't C#! 🐍",
+      "A SQL query walks into a bar, walks up to two tables and asks: 'Can I join you?'"
+    ],
+    "keywords": [
+      "joke",
+      "funny",
+      "laugh",
+      "humor"
+    ]
+  },
+  "fact": {
+    "patterns": [
+      "tell me a fact",
+      "interesting fact",
+      "random fact",
+      "did you know",
+      "give me a fact"
+    ],
+    "responses": [
+      "Did you know? Python was named after the British comedy troupe 'Monty Python', not the snake! 🐍",
+      "Did you know? The first computer bug was an actual physical moth trapped in a Harvard Mark II relay in 1947.",
+      "Did you know? Tkinter is Python's standard interface to Tk, an open-source graphical user interface toolkit that debuted in 1991!"
+    ],
+    "keywords": [
+      "fact",
+      "interesting",
+      "trivia",
+      "knowledge"
+    ]
+  },
+  "general_question": {
+    "patterns": [
+      "are you an ai",
+      "are you chatgpt",
+      "do you use openai",
+      "are you real",
+      "are you a human",
+      "are you a robot"
+    ],
+    "responses": [
+      "I am an offline, rule-based Python desktop assistant! I do not use ChatGPT, OpenAI, or any cloud LLM. All my responses come from local pattern matching and JSON rules! 🤖",
+      "I am a deterministic, rule-based chatbot running locally on your computer. No data leaves your machine!"
+    ],
+    "keywords": [
+      "ai",
+      "chatgpt",
+      "openai",
+      "human",
+      "robot",
+      "real",
+      "llm"
+    ]
+  },
+  "learning": {
+    "patterns": [
+      "teach",
+      "how to teach you",
+      "how do you learn",
+      "teach bot",
+      "can i teach you",
+      "add knowledge"
+    ],
+    "responses": [
+      "You can teach me new responses! Use the command '/teach' or click the '🧠 Teach Bot' button in the toolbar to add new patterns and answers directly to my local knowledge base. 📚",
+      "My knowledge base is stored in 'data/intents.json'. You can add new patterns and answers using the 'Teach Bot' feature anytime!"
+    ],
+    "keywords": [
+      "teach",
+      "learn",
+      "training",
+      "knowledge",
+      "expand"
+    ]
+  },
+  "unknown": {
+    "patterns": [],
+    "responses": [
+      "I'm not quite sure I understand that. 💡 You can try:\n• Asking for 'time' or 'date'\n• Calculating a math expression like '50 * 4'\n• Introducing yourself: 'My name is Alex'\n• Typing '/help' to see all commands\n• Using 'Teach Bot' to teach me this phrase!",
+      "I couldn't match that with my offline knowledge base. Type '/help' for suggested questions, or click '🧠 Teach Bot' to add a custom response!",
+      "I'm still learning! Because I'm a local rule-based assistant, I need specific patterns. Try asking for '/help' or rephrasing your message."
+    ],
+    "keywords": []
+  },
+  "general_knowledge": {
+    "patterns": [
+      "what is python"
+    ],
+    "responses": [
+      "Python is a versatile, high-level language!"
+    ],
+    "keywords": [
+      "what",
+      "python"
+    ]
+  }
+}
