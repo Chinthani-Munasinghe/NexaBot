@@ -351,7 +351,6 @@ class ChatApplication(tk.Tk):
 
         # Text input Entry
         self.entry_var = tk.StringVar()
-        self.entry_var.trace_add("write", self._on_entry_changed)
 
         self.entry = tk.Entry(
             self.entry_card,
@@ -364,7 +363,6 @@ class ChatApplication(tk.Tk):
             relief="flat",
         )
         self.entry.grid(row=0, column=0, sticky="ew", padx=(6, 10), pady=4)
-        self.entry.insert(0, self._placeholder_text)
 
         # Bind events for placeholder
         self.entry.bind("<FocusIn>", self._on_entry_focus_in)
@@ -389,32 +387,51 @@ class ChatApplication(tk.Tk):
         )
         self.send_btn.grid(row=0, column=1, sticky="e")
 
+        # Now attach variable trace and insert placeholder
+        self.entry_var.trace_add("write", self._on_entry_changed)
+        self.entry.insert(0, self._placeholder_text)
+
         # Bind Enter key
         self.entry.bind("<Return>", lambda event: self.send_message())
 
     def _on_entry_changed(self, *args):
         """Updates send button state based on current input text."""
+        btn = self.__dict__.get("send_btn")
+        if btn is None:
+            return
+        try:
+            if not btn.winfo_exists():
+                return
+        except Exception:
+            return
+
         if self._placeholder_active:
-            self.send_btn.configure(
-                state="disabled",
-                bg=THEME["send_btn_disabled_bg"],
-                fg=THEME["send_btn_disabled_fg"],
-            )
+            try:
+                btn.configure(
+                    state="disabled",
+                    bg=THEME["send_btn_disabled_bg"],
+                    fg=THEME["send_btn_disabled_fg"],
+                )
+            except Exception:
+                pass
             return
 
         text = self.entry_var.get().strip()
-        if text:
-            self.send_btn.configure(
-                state="normal",
-                bg=THEME["send_btn_bg"],
-                fg=THEME["send_btn_fg"],
-            )
-        else:
-            self.send_btn.configure(
-                state="disabled",
-                bg=THEME["send_btn_disabled_bg"],
-                fg=THEME["send_btn_disabled_fg"],
-            )
+        try:
+            if text:
+                btn.configure(
+                    state="normal",
+                    bg=THEME["send_btn_bg"],
+                    fg=THEME["send_btn_fg"],
+                )
+            else:
+                btn.configure(
+                    state="disabled",
+                    bg=THEME["send_btn_disabled_bg"],
+                    fg=THEME["send_btn_disabled_fg"],
+                )
+        except Exception:
+            pass
 
     def _on_entry_focus_in(self, event):
         """Clears placeholder on focus."""
