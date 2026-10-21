@@ -1,5 +1,5 @@
 """
-Main entry point for NexaBot – Offline Python Assistant.
+Main entry point for PyChat – Offline Python Assistant.
 
 Usage:
     python main.py          # Launches the Tkinter Desktop Application
@@ -17,12 +17,12 @@ if hasattr(sys.stdout, "reconfigure"):
 if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
-# Configure basic logging for debugging and diagnosis
+# Configure logging
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-logger = logging.getLogger("NexaBot")
+logger = logging.getLogger("PyChat")
 
 
 def run_cli_mode(data_dir: Path):
@@ -33,7 +33,7 @@ def run_cli_mode(data_dir: Path):
     from chatbot.engine import ChatbotEngine
 
     print("=" * 60)
-    print("🤖 NexaBot – Offline Python Assistant (CLI Terminal Mode)")
+    print("🤖 PyChat – Offline Python Assistant (CLI Terminal Mode)")
     print("100% Offline • Zero APIs • Pure Python Standard Library")
     print("Type '/help' for command list, or '/exit' to quit.")
     print("=" * 60)
@@ -47,7 +47,7 @@ def run_cli_mode(data_dir: Path):
                 continue
 
             result = engine.process_message(user_input)
-            print(f"\nNexaBot: {result['response']}")
+            print(f"\nPyChat: {result['response']}")
 
             if result.get("action") == "exit":
                 print("Session terminated. Goodbye!")
@@ -57,7 +57,7 @@ def run_cli_mode(data_dir: Path):
                 print("Session memory cleared successfully.")
 
         except (KeyboardInterrupt, EOFError):
-            print("\nExiting NexaBot. Goodbye!")
+            print("\nExiting PyChat. Goodbye!")
             break
         except Exception as e:
             print(f"\nAn error occurred: {e}")
@@ -74,7 +74,6 @@ def run_gui_mode(data_dir: Path):
         app.mainloop()
     except Exception as e:
         logger.error(f"Failed to start GUI application: {e}", exc_info=True)
-        # Fallback to friendly console message if display server unavailable
         print(f"\n[Error launching GUI]: {e}")
         print("Tip: If you are running in a headless environment, use 'python main.py --cli'")
         sys.exit(1)
@@ -82,7 +81,7 @@ def run_gui_mode(data_dir: Path):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="NexaBot – Offline Python Assistant desktop application."
+        description="PyChat – Offline Python Assistant desktop application."
     )
     parser.add_argument(
         "--cli",

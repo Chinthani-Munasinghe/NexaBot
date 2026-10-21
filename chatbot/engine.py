@@ -1,9 +1,11 @@
 """
-ChatbotEngine orchestrator for NexaBot.
+ChatbotEngine orchestrator for PyChat.
 Coordinates natural text preprocessing, intent matching, memory management,
 safe mathematical computation, and local JSON persistence.
+Guarantees 100% offline execution with zero network or cloud API dependencies.
 """
 
+import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -18,10 +20,12 @@ from .calculator import SafeCalculator
 from .intents import IntentMatcher
 from .memory import ConversationMemory
 
+logger = logging.getLogger("PyChat.Engine")
+
 
 class ChatbotEngine:
     """
-    Main engine for NexaBot processing.
+    Core engine for PyChat processing.
     Ensures complete offline execution with zero external network or API calls.
     """
 
@@ -30,12 +34,12 @@ class ChatbotEngine:
         self.intents_file = self.data_dir / "intents.json"
         self.history_file = self.data_dir / "chat_history.json"
 
-        # Initialize sub-components
+        # Initialize core sub-systems
         self.memory = ConversationMemory()
         self.matcher = IntentMatcher(self.intents_file)
         self.calculator = SafeCalculator()
 
-        # Load or initialize history
+        # Ensure history storage exists
         self._ensure_history_file()
 
     def _ensure_history_file(self) -> None:
@@ -58,6 +62,7 @@ class ChatbotEngine:
         raw_text = user_text.strip()
         timestamp = get_current_timestamp()
 
+        # Empty input guard
         if not raw_text:
             return {
                 "response": "Please type a message or command so I can assist you!",
@@ -67,15 +72,18 @@ class ChatbotEngine:
                 "action": None,
             }
 
-        # 1. Check for Slash Commands
+        # 1. Slash Commands (/help, /clear, /time, /date, /about, /exit, etc.)
         if raw_text.startswith("/"):
             return self._handle_command(raw_text)
 
-        # 2. Check for Name Introduction (Memory Storage)
+        # 2. Name Introduction (Session Memory Storage)
         name_candidate = self.memory.extract_name_introduction(raw_text)
         if name_candidate:
             self.memory.user_name = name_candidate
-            response_text = f"Nice to meet you, {name_candidate}! I have saved your name in local session memory. 😊"
+            response_text = (
+                f"Nice to meet you, {name_candidate}! "
+                f"I have saved your name in local session memory. 😊"
+            )
             self._record_turn(raw_text, response_text, timestamp)
             return {
                 "response": response_text,
@@ -85,7 +93,7 @@ class ChatbotEngine:
                 "action": None,
             }
 
-        # 3. Check for Name Inquiry (Memory Retrieval)
+        # 3. Name Inquiry (Session Memory Retrieval)
         if self.memory.is_asking_for_user_name(raw_text):
             if self.memory.user_name:
                 response_text = f"Your name is {self.memory.user_name}! 👤"
@@ -103,21 +111,35 @@ class ChatbotEngine:
                 "action": None,
             }
 
-        # 4. Check for Safe Mathematical Calculation
-        calc_result = self.calculator.extract_and_evaluate(raw_text)
-        if calc_result is not None:
-            expr, ans = calc_result
-            response_text = f"🧮 Result: {expr} = {ans}"
-            self._record_turn(raw_text, response_text, timestamp)
-            return {
-                "response": response_text,
-                "intent": "calculator",
-                "confidence": 1.0,
-                "is_command": False,
-                "action": None,
-            }
+        # 4. Safe Mathematical Calculation (Direct or Natural Language)
+        is_calc, expr_or_err, calc_result = self.calculator.process_calculation_request(raw_text)
+        if is_calc:
+            if calc_result is not None:
+                response_text = f"🧮 Result: {expr_or_err} = {calc_result}"
+                self._record_turn(raw_text, response_text, timestamp)
+                return {
+                    "response": response_text,
+                    "intent": "calculator",
+                    "confidence": 1.0,
+                    "is_command": False,
+                    "action": None,
+                }
+            else:
+                # Explicit calculation requested but invalid expression
+                response_text = expr_or_err or (
+                    "🤖 I couldn't calculate that expression.\n"
+                    "Please try something like: 25 + 10 or 100 / 4"
+                )
+                self._record_turn(raw_text, response_text, timestamp)
+                return {
+                    "response": response_text,
+                    "intent": "calculator_error",
+                    "confidence": 1.0,
+                    "is_command": False,
+                    "action": None,
+                }
 
-        # 5. Intent Matching via Rule-Based Scoring
+        # 5. Intent Matching via Rule-Based NLP & Token Scoring
         intent, confidence = self.matcher.match(raw_text)
 
         # 6. Dynamic Response Generation based on Intent
@@ -134,6 +156,17 @@ class ChatbotEngine:
                 response_text = "You haven't told me your name yet! Tell me by saying 'My name is [Name]'."
         elif intent == "goodbye":
             response_text = self.matcher.get_response("goodbye")
+        elif intent == "unknown":
+            response_text = (
+                "🤖 I'm not sure how to answer that yet.\n\n"
+                "Try asking me about:\n"
+                "• My capabilities ('What can you do?')\n"
+                "• The current time ('What time is it?' or /time)\n"
+                "• Today's date ('What is today's date?' or /date)\n"
+                "• Safe calculations (e.g., 25 + 30, 100 / 4, 2 ** 5)\n"
+                "• Basic conversation or introducing yourself ('My name is [Name]')\n\n"
+                "You can also type /help."
+            )
         else:
             response_text = self.matcher.get_response(intent)
 
@@ -156,20 +189,20 @@ class ChatbotEngine:
 
         if cmd == "/help":
             help_message = (
-                "🤖 NexaBot - Offline Commands Guide:\n\n"
+                "🤖 PyChat - Offline Commands Guide:\n\n"
                 "• /help           - Show this help reference\n"
                 "• /time           - Display current system time\n"
                 "• /date           - Display current system date\n"
-                "• /calc <expr>    - Evaluate a math expression safely (e.g., /calc 100 * 4)\n"
+                "• /calc <expr>    - Evaluate a math expression safely (e.g., /calc 100 / 4)\n"
                 "• /teach          - Learn new pattern/response: /teach <intent> | <pattern> | <response>\n"
                 "• /clear          - Clear current conversation window\n"
                 "• /about          - View offline architecture details\n"
-                "• /history        - View recent session messages count\n"
+                "• /history        - View session messages count\n"
                 "• /exit           - Close the application\n\n"
                 "Natural conversation also works! Try:\n"
                 "• 'My name is Chinthani' then 'What is my name?'\n"
                 "• 'What time is it?' or 'What is today's date?'\n"
-                "• '5 + 10' or '25 - 7' or '2 ** 8'\n"
+                "• '2 + 5', '10 - 4', '5 * 8', '100 / 4', or '2 ** 5'\n"
                 "• 'Tell me a joke' or 'Tell me a fact'"
             )
             return {
@@ -211,13 +244,18 @@ class ChatbotEngine:
 
         if cmd == "/about":
             about_msg = (
-                "NexaBot – Offline Python Assistant 🤖\n\n"
-                "Built using:\n"
-                "• Python 3 Standard Library\n"
-                "• Tkinter & ttk GUI\n"
-                "• Local JSON Rule-Based NLP\n"
-                "• Abstract Syntax Tree (AST) Safe Math\n\n"
-                "🔒 100% Offline: No external APIs, OpenAI, or internet connection required."
+                "🤖 PyChat – Offline Python Assistant\n\n"
+                "A rule-based chatbot built using:\n"
+                "🐍 Python 3 Standard Library\n"
+                "🖥 Tkinter & ttk GUI Framework\n"
+                "📄 Local JSON Knowledge Base\n"
+                "🧠 Rule-Based NLP & Pattern Matching\n"
+                "🧮 Safe AST Mathematical Evaluator\n\n"
+                "━━━━━━━━━━━━━━━━━━\n"
+                "✓ Works 100% offline\n"
+                "✓ No API required\n"
+                "✓ No internet required\n"
+                "✓ Local conversation processing"
             )
             return {
                 "response": about_msg,
@@ -229,7 +267,7 @@ class ChatbotEngine:
 
         if cmd == "/exit":
             return {
-                "response": "Exiting NexaBot. Goodbye!",
+                "response": "Exiting PyChat. Goodbye!",
                 "intent": "command_exit",
                 "confidence": 1.0,
                 "is_command": True,
@@ -249,7 +287,10 @@ class ChatbotEngine:
             if success:
                 res_str = f"🧮 Result: {args} = {result}"
             else:
-                res_str = f"🧮 Calculation Error: {result}"
+                res_str = (
+                    "🤖 I couldn't calculate that expression.\n"
+                    "Please try something like: /calc 25 + 10"
+                )
             return {
                 "response": res_str,
                 "intent": "command_calc",
@@ -318,6 +359,10 @@ class ChatbotEngine:
         """Reads persisted conversation history from disk."""
         data = load_json_file(self.history_file, default=[])
         return data if isinstance(data, list) else []
+
+    def clear_history_on_disk(self) -> bool:
+        """Clears persistent history file."""
+        return save_json_file(self.history_file, [])
 
     def clear_session(self) -> None:
         """Resets memory state for the active session."""

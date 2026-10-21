@@ -1,6 +1,6 @@
-# NexaBot – Offline Python Assistant 🤖
+# PyChat – Offline Python Assistant 🤖
 
-NexaBot is a desktop chatbot application built using **Python 3**, **Tkinter / ttk**, and **Object-Oriented Programming (OOP)**. It operates **100% offline** without calling any external APIs, cloud services, or Large Language Models (LLMs). All intelligence is powered by deterministic, local rule-based Natural Language Processing (NLP), token overlap algorithms, Abstract Syntax Tree (AST) mathematics evaluation, and local JSON knowledge files.
+**PyChat** is a desktop chatbot application built using **Python 3**, **Tkinter / ttk**, and **Object-Oriented Programming (OOP)**. It operates **100% offline** without calling any external APIs, cloud services, or Large Language Models (LLMs). All intelligence is powered by deterministic, local rule-based Natural Language Processing (NLP), token overlap algorithms, Abstract Syntax Tree (AST) mathematics evaluation, and local JSON knowledge files.
 
 ---
 
@@ -18,21 +18,22 @@ NexaBot is a desktop chatbot application built using **Python 3**, **Tkinter / t
 
 ## ✨ Features
 
-- **🎨 Modern Dark-Mode GUI**:
+- **🎨 Modern Dark-Mode Desktop GUI**:
   - Built with native Python Tkinter / ttk.
-  - Card-like, color-differentiated chat bubbles (distinct styling for user, bot, and system alerts).
-  - Responsive layout (supports 800×600, 1024×768, 1280×720, 1920×1080) with dynamic text re-wrapping.
-  - Smooth mousewheel scrolling and auto-scroll to the latest message.
-  - Live **"● Offline"** emerald badge confirming local execution.
-  - Natural local typing indicator (`🤖 NexaBot is thinking...`).
-  - Clear Chat button with confirmation dialog.
-  - About dialog and Conversation History viewer.
+  - **Modern Sidebar Navigation**: Quick access to *💬 New Chat*, *📜 History*, *🧠 Teach Bot*, *⚙ Settings*, *ℹ About*, and *🚪 Exit*.
+  - **Empty-State Screen**: Shows a friendly welcome card with instant one-click starter suggestion chips (*What time is it?*, *Calculate 25 + 30*, *My name is Chinthani*, etc.).
+  - **Distinct Message Bubbles**: Card-like message bubbles with user (right, blue) and PyChat (left, slate) styling, timestamps, and avatar icons.
+  - **Quick Command Chips Toolbar**: Instant buttons for `/help`, `/clear`, `/time`, `/date`, `/calc`, and `/about`.
+  - **Message Composer**: Input box with placeholder text, Enter-to-send shortcut, dynamic Send button activation, and auto-focus.
+  - **Responsive Layout**: Designed and tested across resolutions from `800×600` to `1920×1080` with dynamic text re-wrapping.
+  - **● Offline Mode Badge**: Prominently displays offline execution in both the header and sidebar.
+  - **Local Typing Indicator**: Shows `🤖 PyChat is thinking...` without blocking the UI event loop.
 
 - **💬 Natural Conversation & Intent Detection**:
-  - Deterministic text normalization: lowercasing, contraction expansion (e.g. *"what's"* → *"what is"*), punctuation stripping, and tokenization.
+  - Preprocesses text using lowercasing, contraction expansion (e.g. *"what's"* → *"what is"*), punctuation stripping, and tokenization.
   - Intent scoring combining exact pattern matching, substring containment, Jaccard token overlap similarity, and keyword density.
-  - Randomized response selection for natural variation.
-  - Polite, helpful fallback responses when input confidence falls below threshold.
+  - Randomized response selection for natural conversational variation.
+  - Smart structured fallback when input confidence falls below threshold.
 
 - **⏰ Smart Live System Features**:
   - **Live Time**: Fetches current machine clock via `datetime` (e.g., *"What time is it?"*, `/time`).
@@ -40,20 +41,21 @@ NexaBot is a desktop chatbot application built using **Python 3**, **Tkinter / t
 
 - **🧮 Safe AST Calculator (Zero Unrestricted `eval()` Risk)**:
   - Parses arithmetic using Python's `ast` (Abstract Syntax Tree) module.
-  - Whitelists only safe mathematical nodes (`+`, `-`, `*`, `/`, `//`, `%`, `**`, `^`, parentheses).
-  - Protects against division by zero, exponentiation denial-of-service, and code execution injections.
+  - Supports `2 + 5`, `10 - 4`, `5 * 8`, `100 / 4`, `2 ** 5`, parentheses, and natural expressions (*"calculate 25 + 30"*, *"what is 50 * 2?"*).
+  - Graceful error handling for invalid expressions.
+  - Protects against code injection, division by zero, and exponentiation denial-of-service.
 
 - **🧠 Session Memory**:
-  - Remembers the user's name during the active session (e.g., *"My name is Chinthani."* → *"Nice to meet you, Chinthani!"*).
+  - Remembers user identity during the active session (e.g., *"My name is Chinthani."* → *"Nice to meet you, Chinthani!"*).
   - Recalls user identity on inquiry (e.g., *"What is my name?"* → *"Your name is Chinthani! 👤"*).
 
 - **📚 Dynamic Knowledge Expansion (Local Learning)**:
-  - Teach the chatbot new question patterns and answers directly via the **"🧠 Teach Bot"** GUI dialog or the `/teach` command.
-  - Updates are saved directly to `data/intents.json` without requiring application restart.
+  - Teach the chatbot new question patterns and answers via the **"🧠 Teach Bot"** GUI dialog or the `/teach` command.
+  - Updates persist directly to `data/intents.json`.
 
 - **💾 Local Conversation History**:
-  - Persists all interactions with sender, message text, and timestamps to `data/chat_history.json`.
-  - Accessible via the **"📜 History"** button or `/history` command.
+  - Persists interactions with sender, message text, and timestamps to `data/chat_history.json`.
+  - Includes a dedicated **History Viewer** with search filtering and clear history with confirmation.
 
 - **⚡ Slash Commands Support**:
   - `/help`: Detailed capabilities and command cheat sheet.
@@ -85,7 +87,7 @@ NexaBot is a desktop chatbot application built using **Python 3**, **Tkinter / t
 ## 🏛️ OOP Architecture
 
 ```
-NexaBot/
+PyChat/
 │
 ├── main.py                     # Entry point (launches GUI or CLI terminal mode)
 │
@@ -98,8 +100,8 @@ NexaBot/
 │
 ├── gui/                        # Desktop Interface Package
 │   ├── __init__.py             # Package exports
-│   ├── app.py                  # ChatApplication (main window, layout, modals, events)
-│   ├── chat_view.py            # ChatView (scrollable canvas, message bubble cards)
+│   ├── app.py                  # ChatApplication (main window, sidebar, modals, events)
+│   ├── chat_view.py            # ChatView (scrollable canvas, bubbles, empty-state)
 │   └── styles.py               # Design tokens, color palette, typography definitions
 │
 ├── data/                       # Local JSON Storage
@@ -118,24 +120,10 @@ NexaBot/
 ├── scripts/
 │   └── verify_interactive_flow.py # Verification script running all required test queries
 │
+├── run_pychat.bat              # Windows batch launcher for desktop GUI
+├── run_cli.bat                 # Windows batch launcher for terminal mode
 ├── README.md                   # Comprehensive project documentation
 └── requirements.txt            # Zero-dependency standard library manifest
-```
-
-### Class Hierarchy and Responsibilities
-
-```text
-ChatApplication (Tkinter GUI Window)
-   │
-   ├── ChatView (Scrollable Canvas Message Bubble Display)
-   │
-   └── ChatbotEngine (Pipeline Orchestrator)
-         ├── SafeCalculator (AST Expression Evaluator)
-         ├── ConversationMemory (Session Identity & History)
-         ├── IntentMatcher (Token Overlap & Pattern Scoring)
-         └── Data Files:
-               ├── data/intents.json
-               └── data/chat_history.json
 ```
 
 ---
@@ -147,18 +135,19 @@ ChatApplication (Tkinter GUI Window)
 - Standard library only. **No third-party pip packages needed!**
 
 ### Running the Desktop GUI Application
-Open a terminal in the project directory and run:
+Double-click `run_pychat.bat` or open a terminal and run:
 
 ```bash
 python main.py
 ```
 
 ### Running in Headless / Terminal CLI Mode
-If you prefer running in the terminal without a GUI (e.g., for automated testing or headless servers):
+If you prefer running in the terminal without a GUI:
 
 ```bash
 python main.py --cli
 ```
+or double-click `run_cli.bat`.
 
 ### Running Automated Unit Tests
 To verify all components:
@@ -168,7 +157,7 @@ python -m unittest discover tests
 ```
 
 ### Running the Interactive Verification Script
-To test all requested demonstration scenarios:
+To test all demonstration scenarios:
 
 ```bash
 python scripts/verify_interactive_flow.py
@@ -179,32 +168,34 @@ python scripts/verify_interactive_flow.py
 ## 💡 Example Questions & Interactions
 
 ### 1. Greetings
-- *"Hello"*
-- *"Hi"*
-- *"Hey"*
-- *"Good morning"*
+- *"hello"*
+- *"hi"*
+- *"hey"*
+- *"good morning"*
+- *"good afternoon"*
+- *"good evening"*
 
 ### 2. General Conversation & Identity
-- *"How are you?"*
-- *"Who are you?"*
-- *"What is your name?"*
-- *"What can you do?"*
-- *"Tell me a joke"*
-- *"Tell me a fact"*
+- *"how are you?"*
+- *"who are you?"*
+- *"what is your name?"*
+- *"what can you do?"*
+- *"tell me a joke"*
+- *"tell me a fact"*
 
 ### 3. Live System Time and Date
-- *"What time is it?"*
-- *"What is today's date?"*
-- *`/time`* or *`/date`*
+- *"what time is it?"* or *`/time`*
+- *"what is today's date?"* or *`/date`*
 
 ### 4. Mathematical Expressions
-- *"5 + 10"*
-- *"20 * 4"*
-- *"100 / 5"*
-- *"25 - 7"*
-- *"2 ** 3"*
-- *"(15 + 5) * 3"*
-- *"/calc 12 * 12"*
+- *"2 + 5"*
+- *"10 - 4"*
+- *"5 * 8"*
+- *"100 / 4"*
+- *"2 ** 5"*
+- *"calculate 25 + 30"*
+- *"what is 50 * 2?"*
+- *"/calc 100 / 4"*
 
 ### 5. Session Memory
 - User: *"My name is Chinthani."*
@@ -213,13 +204,25 @@ python scripts/verify_interactive_flow.py
   - Bot: *"Your name is Chinthani! 👤"*
 
 ### 6. Unknown Question Fallback
-- *"xyz random question 123"*
-  - Bot provides a helpful fallback message suggesting valid commands and offering to learn the new phrase.
+- User: *"xyz random question 123"*
+  - Bot:
+    ```text
+    🤖 I'm not sure how to answer that yet.
+
+    Try asking me about:
+    • My capabilities ('What can you do?')
+    • The current time ('What time is it?' or /time)
+    • Today's date ('What is today's date?' or /date)
+    • Safe calculations (e.g., 25 + 30, 100 / 4, 2 ** 5)
+    • Basic conversation or introducing yourself ('My name is [Name]')
+
+    You can also type /help.
+    ```
 
 ### 7. Teaching the Bot New Knowledge
-- In the GUI: Click the **"🧠 Teach Bot"** button in the bottom toolbar.
+- In the GUI: Click the **"🧠 Teach Bot"** button in the sidebar.
 - Via Command: `/teach general_knowledge | what is python | Python is a versatile, high-level language!`
-- Then ask: *"what is python"* → Bot instantly responds with the newly taught answer.
+- Then ask: *"what is python"* → PyChat instantly responds with the newly taught answer.
 
 ---
 
@@ -238,26 +241,15 @@ When explaining this project to an academic lecturer or examiner:
    - A multi-tier scoring function is calculated:
      - Exact match score: `1.0`
      - Substring containment score: proportional to matched character length
-     - Token overlap: **Jaccard Similarity** ($J = \frac{|A \cap B|}{|A \cup B|}$) between user input tokens and pattern tokens
+     - Token overlap: **Jaccard Similarity** between user input tokens and pattern tokens
      - Keyword density bonus for domain keywords
    - The intent with the highest score above a confidence threshold ($0.35$) is selected. Below this threshold, it triggers the fallback response.
 
 4. **AST Calculator Security**:
    - Unrestricted `eval()` is a critical security vulnerability that allows remote code execution (e.g. `eval("__import__('os').system('...')")`).
-   - NexaBot parses mathematical expressions into an Abstract Syntax Tree using Python's `ast` library and recursively evaluates only whitelisted `ast.BinOp`, `ast.UnaryOp`, and `ast.Constant` nodes. Any function call or variable identifier is immediately rejected.
+   - PyChat parses mathematical expressions into an Abstract Syntax Tree using Python's `ast` library and recursively evaluates only whitelisted `ast.BinOp`, `ast.UnaryOp`, and `ast.Constant` nodes. Any function call or variable identifier is immediately rejected.
 
 5. **Separation of Concerns (OOP)**:
    - GUI (`gui/`) does not contain NLP logic or file I/O.
    - NLP Engine (`chatbot/`) has no dependence on Tkinter, allowing it to run in both GUI and CLI modes.
    - Persistence and helpers (`utils/`) handle serialization cleanly with robust error handling.
-
----
-
-## 🔮 Future Improvements
-
-While this project is intentionally designed as an offline, rule-based system for academic requirements, potential extensions could include:
-- **Local Machine Learning**: Integrating scikit-learn for offline Naive Bayes or SVM intent classification.
-- **Offline Embeddings**: Utilizing quantized local sentence transformers running locally on CPU.
-- **Offline Voice Recognition & Synthesis**: Integrating offline speech libraries (such as `vosk` and `pyttsx3`).
-- **Multilingual Support**: Adding localized Sinhala, Tamil, or French rule sets to `intents.json`.
-- **Advanced Contextual Dialogue Trees**: Multi-turn slot filling for complex local workflows.

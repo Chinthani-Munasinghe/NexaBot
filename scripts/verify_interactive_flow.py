@@ -22,44 +22,54 @@ def main():
     data_dir = base_dir / "data"
 
     print("=" * 70)
-    print("🤖 NexaBot Verification Suite – Testing All Required Prompts")
+    print("🤖 PyChat Verification Suite – Testing All Required Demonstration Scenarios")
     print("=" * 70)
 
     engine = ChatbotEngine(data_dir)
     engine.clear_session()
 
     test_queries = [
-        # 1. Greetings
-        ("Greeting", "Hello"),
-        ("Greeting", "Hi"),
-        ("Greeting", "Hey"),
-        ("Greeting", "Good morning"),
-        # 2. Conversation
-        ("Conversation", "How are you?"),
-        ("Capabilities", "What can you do?"),
-        ("Identity", "Who are you?"),
-        ("Bot Name", "What is your name?"),
-        # 3. Time & Date
-        ("Time", "What time is it?"),
-        ("Date", "What is today's date?"),
-        # 4. Safe Calculator
-        ("Calculator", "5 + 10"),
-        ("Calculator", "20 * 4"),
-        ("Calculator", "100 / 5"),
-        ("Calculator", "25 - 7"),
-        ("Calculator", "2 ** 3"),
-        # 5. Session Memory Flow
+        # 1. Greetings (Phase 8)
+        ("Greeting", "hello"),
+        ("Greeting", "hi"),
+        ("Greeting", "hey"),
+        ("Greeting", "good morning"),
+        ("Greeting", "good afternoon"),
+        ("Greeting", "good evening"),
+
+        # 2. General Conversation (Phase 8)
+        ("Conversation", "how are you?"),
+        ("Identity", "who are you?"),
+        ("Identity", "what is your name?"),
+        ("Capabilities", "what can you do?"),
+
+        # 3. Session Memory Flow (Phase 8)
         ("Memory (Set)", "My name is Chinthani."),
         ("Memory (Recall)", "What is my name?"),
-        # 6. Unknown Question Fallback
-        ("Unknown Fallback", "xyz random question 123"),
-        # 7. Slash Commands
+
+        # 4. Safe Math & Natural Calculator (Phase 10)
+        ("Calculator", "2 + 5"),
+        ("Calculator", "10 - 4"),
+        ("Calculator", "5 * 8"),
+        ("Calculator", "100 / 4"),
+        ("Calculator", "2 ** 5"),
+        ("Calculator", "calculate 25 + 30"),
+        ("Calculator", "what is 50 * 2?"),
+        ("Calculator (Invalid)", "calculate abc"),
+
+        # 5. Commands (Phase 9)
         ("Command", "/help"),
+        ("Command", "/clear"),
         ("Command", "/time"),
         ("Command", "/date"),
         ("Command", "/about"),
         ("Command", "/history"),
-        # 8. Dynamic Knowledge Expansion
+        ("Command", "/calc 100 / 4"),
+
+        # 6. Smart Fallback (Phase 12)
+        ("Unknown Fallback", "xyz unexpected query 999"),
+
+        # 7. Knowledge Expansion (Phase 11)
         ("Teach", "/teach general_knowledge | what is python | Python is a versatile, high-level language!"),
         ("Learned Query", "what is python"),
     ]
@@ -68,7 +78,7 @@ def main():
         res = engine.process_message(query)
         print(f"\n[Category: {category}]")
         print(f"👤 User: {query}")
-        print(f"🤖 NexaBot ({res['intent']} | conf={res['confidence']:.2f}):")
+        print(f"🤖 PyChat ({res['intent']} | conf={res['confidence']:.2f}):")
         print(f"   {res['response']}")
 
     print("\n" + "=" * 70)

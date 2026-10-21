@@ -30,9 +30,9 @@ class ConversationMemory:
     @user_name.setter
     def user_name(self, name: Optional[str]) -> None:
         if name:
-            # Capitalize name cleanly
             clean_name = name.strip().strip(".!?,")
-            self._user_name = clean_name.capitalize()
+            # Title-case each word in name (e.g. 'Chinthani Munasinghe')
+            self._user_name = " ".join(part.capitalize() for part in clean_name.split())
         else:
             self._user_name = None
 
@@ -72,35 +72,45 @@ class ConversationMemory:
     def extract_name_introduction(text: str) -> Optional[str]:
         """
         Extracts a person's name if the message introduces themselves.
+        Supports single names and full names.
+        
         Examples:
         - "My name is Chinthani"
         - "My name is Chinthani."
+        - "My name's Alex"
         - "call me Alex"
         - "I am Chinthani"
         - "I'm Chinthani"
+        - "The name is Chinthani"
         """
-        # Patterns for name introductions
+        clean_text = text.strip().rstrip(".!?,")
+
         patterns = [
-            r"\bmy name is\s+([A-Za-z]+)",
-            r"\bcall me\s+([A-Za-z]+)",
-            r"\bi am\s+([A-Za-z]+)",
-            r"\bi'm\s+([A-Za-z]+)",
-            r"\bi m\s+([A-Za-z]+)",
+            r"\bmy name(?:'s|\s+is)\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)",
+            r"\bcall me\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)",
+            r"\bi am\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)",
+            r"\bi'm\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)",
+            r"\bi m\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)",
+            r"\bthe name is\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)",
+            r"\byou can call me\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)",
         ]
 
-        # Exclude common false positives like "i am happy", "i am fine", "i am good"
+        # Common conversational words to exclude from being treated as names
         exclusions = {
             "happy", "fine", "good", "great", "okay", "ok", "sad", "tired",
             "bored", "ready", "here", "back", "testing", "asking", "wondering",
-            "sorry", "a", "an", "the", "not", "doing", "just", "very", "looking"
+            "sorry", "a", "an", "the", "not", "doing", "just", "very", "looking",
+            "curious", "alive", "human", "listening", "learning", "trying", "home",
+            "offline", "online", "pychat", "nexabot", "user", "admin", "student"
         }
 
         for pat in patterns:
-            match = re.search(pat, text, re.IGNORECASE)
+            match = re.search(pat, clean_text, re.IGNORECASE)
             if match:
                 candidate = match.group(1).strip()
-                if candidate.lower() not in exclusions and len(candidate) > 1:
-                    return candidate.capitalize()
+                words = candidate.lower().split()
+                if not any(w in exclusions for w in words) and len(candidate) > 1:
+                    return " ".join(w.capitalize() for w in candidate.split())
 
         return None
 
@@ -108,12 +118,14 @@ class ConversationMemory:
     def is_asking_for_user_name(text: str) -> bool:
         """
         Checks whether the user is asking about their own name.
+        
         Examples:
         - "What is my name?"
         - "What's my name"
         - "Do you remember my name?"
         - "Who am I?"
         - "Tell me my name"
+        - "Do you know who I am?"
         """
         patterns = [
             r"\bwhat is my name\b",
@@ -125,6 +137,9 @@ class ConversationMemory:
             r"\btell me my name\b",
             r"\bremember my name\b",
             r"\bmy name\?\b",
+            r"\bdo you know who i am\b",
+            r"\bwhat was my name\b",
+            r"\bdid i tell you my name\b",
         ]
         lowered = text.lower()
         return any(re.search(pat, lowered) for pat in patterns)
