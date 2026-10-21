@@ -1698,5 +1698,15 @@
     "sender": "bot",
     "message": "Hello! Ready to assist you with offline calculations, questions, or conversation!",
     "timestamp": "2026-10-21 22:31:14"
+  },
+  {
+    "sender": "user",
+    "message": "What time is it?",
+    "timestamp": "2026-10-21 22:41:18"
+  },
+  {
+    "sender": "bot",
+    "message": "The current system time is 10:41 PM. ⏰",
+    "timestamp": "2026-10-21 22:41:18"
   }
 ]
