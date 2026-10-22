@@ -2988,5 +2988,45 @@
     "sender": "bot",
     "message": "Chinthani Munasinghe build this.",
     "timestamp": "2026-10-22 22:06:16"
+  },
+  {
+    "sender": "user",
+    "message": "hello",
+    "timestamp": "2026-10-22 22:07:53"
+  },
+  {
+    "sender": "bot",
+    "message": "Hey! I'm NexaBot, your offline assistant. What's on your mind?",
+    "timestamp": "2026-10-22 22:07:53"
+  },
+  {
+    "sender": "user",
+    "message": "who built you?",
+    "timestamp": "2026-10-22 22:09:29"
+  },
+  {
+    "sender": "bot",
+    "message": "Chinthani Munasinghe build this.",
+    "timestamp": "2026-10-22 22:09:29"
+  },
+  {
+    "sender": "user",
+    "message": "what is the time now",
+    "timestamp": "2026-10-22 22:09:43"
+  },
+  {
+    "sender": "bot",
+    "message": "Right now it is 10:09 PM according to your local machine clock. 🕒",
+    "timestamp": "2026-10-22 22:09:43"
+  },
+  {
+    "sender": "user",
+    "message": "date",
+    "timestamp": "2026-10-22 22:09:47"
+  },
+  {
+    "sender": "bot",
+    "message": "Today is Thursday, October 22, 2026. 📅",
+    "timestamp": "2026-10-22 22:09:47"
   }
 ]
