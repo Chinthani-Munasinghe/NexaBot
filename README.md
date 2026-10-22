@@ -1,6 +1,6 @@
-# PyChat – Offline Python Assistant 🤖
+# NexaBot – Offline Python Assistant 🤖
 
-**PyChat** is a desktop chatbot application built using **Python 3**, **Tkinter / ttk**, and **Object-Oriented Programming (OOP)**. It operates **100% offline** without calling any external APIs, cloud services, or Large Language Models (LLMs). All intelligence is powered by deterministic, local rule-based Natural Language Processing (NLP), token overlap algorithms, Abstract Syntax Tree (AST) mathematics evaluation, and local JSON knowledge files.
+**NexaBot** is a desktop chatbot application built by **Chinthani Munasinghe** using **Python 3**, **Tkinter / ttk**, and **Object-Oriented Programming (OOP)**. It operates **100% offline** without calling any external APIs, cloud services, or Large Language Models (LLMs). All intelligence is powered by deterministic, local rule-based Natural Language Processing (NLP), token overlap algorithms, Abstract Syntax Tree (AST) mathematics evaluation, and local JSON knowledge files.
 
 ---
 
@@ -22,12 +22,12 @@
   - Built with native Python Tkinter / ttk.
   - **Modern Sidebar Navigation**: Quick access to *💬 New Chat*, *📜 History*, *🧠 Teach Bot*, *⚙ Settings*, *ℹ About*, and *🚪 Exit*.
   - **Empty-State Screen**: Shows a friendly welcome card with instant one-click starter suggestion chips (*What time is it?*, *Calculate 25 + 30*, *My name is Chinthani*, etc.).
-  - **Distinct Message Bubbles**: Card-like message bubbles with user (right, blue) and PyChat (left, slate) styling, timestamps, and avatar icons.
+  - **Distinct Message Bubbles**: Card-like message bubbles with user (right, blue) and NexaBot (left, slate) styling, timestamps, and avatar icons.
   - **Quick Command Chips Toolbar**: Instant buttons for `/help`, `/clear`, `/time`, `/date`, `/calc`, and `/about`.
   - **Message Composer**: Input box with placeholder text, Enter-to-send shortcut, dynamic Send button activation, and auto-focus.
   - **Responsive Layout**: Designed and tested across resolutions from `800×600` to `1920×1080` with dynamic text re-wrapping.
   - **● Offline Mode Badge**: Prominently displays offline execution in both the header and sidebar.
-  - **Local Typing Indicator**: Shows `🤖 PyChat is thinking...` without blocking the UI event loop.
+  - **Local Typing Indicator**: Shows `🤖 NexaBot is thinking...` without blocking the UI event loop.
 
 - **💬 Natural Conversation & Intent Detection**:
   - Preprocesses text using lowercasing, contraction expansion (e.g. *"what's"* → *"what is"*), punctuation stripping, and tokenization.
@@ -87,7 +87,7 @@
 ## 🏛️ OOP Architecture
 
 ```
-PyChat/
+NexaBot/
 │
 ├── main.py                     # Entry point (launches GUI or CLI terminal mode)
 │
@@ -120,7 +120,8 @@ PyChat/
 ├── scripts/
 │   └── verify_interactive_flow.py # Verification script running all required test queries
 │
-├── run_pychat.bat              # Windows batch launcher for desktop GUI
+├── run_nexabot.bat             # Windows batch launcher for desktop GUI
+├── run_pychat.bat              # Windows batch launcher (compatibility redirect)
 ├── run_cli.bat                 # Windows batch launcher for terminal mode
 ├── README.md                   # Comprehensive project documentation
 └── requirements.txt            # Zero-dependency standard library manifest
@@ -135,7 +136,7 @@ PyChat/
 - Standard library only. **No third-party pip packages needed!**
 
 ### Running the Desktop GUI Application
-Double-click `run_pychat.bat` or open a terminal and run:
+Double-click `run_nexabot.bat` or open a terminal and run:
 
 ```bash
 python main.py
@@ -222,7 +223,7 @@ python scripts/verify_interactive_flow.py
 ### 7. Teaching the Bot New Knowledge
 - In the GUI: Click the **"🧠 Teach Bot"** button in the sidebar.
 - Via Command: `/teach general_knowledge | what is python | Python is a versatile, high-level language!`
-- Then ask: *"what is python"* → PyChat instantly responds with the newly taught answer.
+- Then ask: *"what is python"* → NexaBot instantly responds with the newly taught answer.
 
 ---
 
@@ -247,7 +248,7 @@ When explaining this project to an academic lecturer or examiner:
 
 4. **AST Calculator Security**:
    - Unrestricted `eval()` is a critical security vulnerability that allows remote code execution (e.g. `eval("__import__('os').system('...')")`).
-   - PyChat parses mathematical expressions into an Abstract Syntax Tree using Python's `ast` library and recursively evaluates only whitelisted `ast.BinOp`, `ast.UnaryOp`, and `ast.Constant` nodes. Any function call or variable identifier is immediately rejected.
+   - NexaBot parses mathematical expressions into an Abstract Syntax Tree using Python's `ast` library and recursively evaluates only whitelisted `ast.BinOp`, `ast.UnaryOp`, and `ast.Constant` nodes. Any function call or variable identifier is immediately rejected.
 
 5. **Separation of Concerns (OOP)**:
    - GUI (`gui/`) does not contain NLP logic or file I/O.
