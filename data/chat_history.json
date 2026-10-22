@@ -2968,5 +2968,25 @@
     "sender": "bot",
     "message": "Python is a versatile, high-level language!",
     "timestamp": "2026-10-22 22:03:02"
+  },
+  {
+    "sender": "user",
+    "message": "what is your name",
+    "timestamp": "2026-10-22 22:06:16"
+  },
+  {
+    "sender": "bot",
+    "message": "My name is NexaBot! I run 100% locally on your machine without any external APIs.",
+    "timestamp": "2026-10-22 22:06:16"
+  },
+  {
+    "sender": "user",
+    "message": "who build this",
+    "timestamp": "2026-10-22 22:06:16"
+  },
+  {
+    "sender": "bot",
+    "message": "Chinthani Munasinghe build this.",
+    "timestamp": "2026-10-22 22:06:16"
   }
 ]
