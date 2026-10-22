@@ -2278,5 +2278,215 @@
     "sender": "bot",
     "message": "Python is a versatile, high-level language known for its clean syntax, readability, and rich standard library!",
     "timestamp": "2026-10-22 21:30:40"
+  },
+  {
+    "sender": "user",
+    "message": "2 + 5",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "🧮 Result: 2 + 5 = 7",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "10 - 4",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "🧮 Result: 10 - 4 = 6",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "5 * 8",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "🧮 Result: 5 * 8 = 40",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "100 / 4",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "🧮 Result: 100 / 4 = 25",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "2 ** 5",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "🧮 Result: 2 ** 5 = 32",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "calculate 25 + 30",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "🧮 Result: 25 + 30 = 55",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "what is 50 * 2?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "🧮 Result: 50 * 2 = 100",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "calculate foo + bar",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "🤖 I couldn't calculate that expression.\nPlease try something like: 25 + 10 or 100 / 4",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "how are you?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "Running smoothly on local CPU cycles! Thank you for asking. How can I help you?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "who are you?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "My name is PyChat! I run 100% locally on your machine without any external APIs.",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "what is your name?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "You can call me PyChat! Built entirely with Python and Tkinter.",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "what can you do?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "I'm your offline assistant! Try asking:\n• 'What time is it?'\n• 'Calculate 100 / 4'\n• 'My name is Chinthani'\n• 'Tell me a joke'\n• Type '/help' for a full list of commands!",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "hello",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "Greetings! Hope you are having a wonderful day. How can I assist you?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "hi",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "Hey! I'm PyChat, your offline assistant. What's on your mind?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "hey",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "Hello! Ready to assist you with offline calculations, questions, or conversation!",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "good morning",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "Hello! Ready to assist you with offline calculations, questions, or conversation!",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "good afternoon",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "Greetings! Hope you are having a wonderful day. How can I assist you?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "good evening",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "Hello! How can I help you today? 🤖",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "abracadabra non-existent phrase 987",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "🤖 I'm not sure how to answer that yet.\n\nTry asking me about:\n• My capabilities ('What can you do?')\n• The current time ('What time is it?' or /time)\n• Today's date ('What is today's date?' or /date)\n• Safe calculations (e.g., 25 + 30, 100 / 4, 2 ** 5)\n• Basic conversation or introducing yourself ('My name is [Name]')\n\nYou can also type /help.",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "My name is Chinthani.",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "Nice to meet you, Chinthani! I have saved your name in local session memory. 😊",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "user",
+    "message": "What is my name?",
+    "timestamp": "2026-10-22 21:50:14"
+  },
+  {
+    "sender": "bot",
+    "message": "Your name is Chinthani! 👤",
+    "timestamp": "2026-10-22 21:50:14"
   }
 ]
