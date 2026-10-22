@@ -33,7 +33,7 @@ class ChatApplication(tk.Tk):
         self._placeholder_text = "Type a message or command (e.g., /help, 25 * 4)..."
 
         # Window Setup
-        self.title("PyChat – Offline Python Assistant")
+        self.title("NexaBot – Offline Python Assistant")
         self.geometry("980x720")
         self.minsize(760, 540)
         self.configure(bg=THEME["window_bg"])
@@ -83,7 +83,7 @@ class ChatApplication(tk.Tk):
 
         self.title_lbl = tk.Label(
             left_block,
-            text="🤖 PyChat",
+            text="🤖 NexaBot",
             bg=THEME["header_bg"],
             fg="#F8FAFC",
             font=FONTS["app_title"],
@@ -551,28 +551,28 @@ class ChatApplication(tk.Tk):
 
     def _handle_exit_click(self):
         """Confirms and exits application."""
-        confirm = messagebox.askyesno("Exit PyChat", "Do you really want to exit PyChat?", parent=self)
+        confirm = messagebox.askyesno("Exit NexaBot", "Do you really want to exit NexaBot?", parent=self)
         if confirm:
             self.destroy()
 
     def open_about_dialog(self):
         """Displays polished About Dialog matching Phase 14 requirements."""
         about_win = tk.Toplevel(self)
-        about_win.title("About PyChat")
-        about_win.geometry("460x420")
+        about_win.title("About NexaBot")
+        about_win.geometry("460x440")
         about_win.resizable(False, False)
         about_win.configure(bg=THEME["surface_bg"])
         about_win.transient(self)
         about_win.grab_set()
 
-        self._center_modal(about_win, 460, 420)
+        self._center_modal(about_win, 460, 440)
 
         content = tk.Frame(about_win, bg=THEME["surface_bg"], padx=26, pady=22)
         content.pack(fill="both", expand=True)
 
         tk.Label(
             content,
-            text="🤖 PyChat",
+            text="🤖 NexaBot",
             bg=THEME["surface_bg"],
             fg="#F8FAFC",
             font=FONTS["app_title"],
@@ -584,6 +584,14 @@ class ChatApplication(tk.Tk):
             bg=THEME["surface_bg"],
             fg=THEME["typing_fg"],
             font=FONTS["header_subtitle"],
+        ).pack(anchor="w", pady=(0, 4))
+
+        tk.Label(
+            content,
+            text="Built by: Chinthani Munasinghe",
+            bg=THEME["surface_bg"],
+            fg="#38BDF8",
+            font=("Segoe UI", 9, "bold"),
         ).pack(anchor="w", pady=(0, 10))
 
         tk.Label(
@@ -646,7 +654,7 @@ class ChatApplication(tk.Tk):
     def open_settings_dialog(self):
         """Displays settings dialog for theme, font size, and history management."""
         set_win = tk.Toplevel(self)
-        set_win.title("PyChat Settings")
+        set_win.title("NexaBot Settings")
         set_win.geometry("450x380")
         set_win.resizable(False, False)
         set_win.configure(bg=THEME["surface_bg"])
@@ -660,7 +668,7 @@ class ChatApplication(tk.Tk):
 
         tk.Label(
             content,
-            text="⚙ PyChat Settings",
+            text="⚙ NexaBot Settings",
             bg=THEME["surface_bg"],
             fg="#F8FAFC",
             font=FONTS["header_title"],
@@ -927,7 +935,7 @@ class ChatApplication(tk.Tk):
     def open_teach_dialog(self):
         """Allows users to teach the chatbot new patterns and responses dynamically."""
         teach_win = tk.Toplevel(self)
-        teach_win.title("Teach PyChat – Add Knowledge")
+        teach_win.title("Teach NexaBot – Add Knowledge")
         teach_win.geometry("520x440")
         teach_win.resizable(False, False)
         teach_win.configure(bg=THEME["surface_bg"])

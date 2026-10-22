@@ -1,5 +1,5 @@
 """
-Main entry point for PyChat – Offline Python Assistant.
+Main entry point for NexaBot – Offline Python Assistant.
 
 Usage:
     python main.py          # Launches the Tkinter Desktop Application
@@ -22,7 +22,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-logger = logging.getLogger("PyChat")
+logger = logging.getLogger("NexaBot")
 
 
 def run_cli_mode(data_dir: Path):
@@ -33,7 +33,7 @@ def run_cli_mode(data_dir: Path):
     from chatbot.engine import ChatbotEngine
 
     print("=" * 60)
-    print("🤖 PyChat – Offline Python Assistant (CLI Terminal Mode)")
+    print("🤖 NexaBot – Offline Python Assistant (CLI Terminal Mode)")
     print("100% Offline • Zero APIs • Pure Python Standard Library")
     print("Type '/help' for command list, or '/exit' to quit.")
     print("=" * 60)
@@ -47,7 +47,7 @@ def run_cli_mode(data_dir: Path):
                 continue
 
             result = engine.process_message(user_input)
-            print(f"\nPyChat: {result['response']}")
+            print(f"\nNexaBot: {result['response']}")
 
             if result.get("action") == "exit":
                 print("Session terminated. Goodbye!")
@@ -57,7 +57,7 @@ def run_cli_mode(data_dir: Path):
                 print("Session memory cleared successfully.")
 
         except (KeyboardInterrupt, EOFError):
-            print("\nExiting PyChat. Goodbye!")
+            print("\nExiting NexaBot. Goodbye!")
             break
         except Exception as e:
             print(f"\nAn error occurred: {e}")
@@ -81,7 +81,7 @@ def run_gui_mode(data_dir: Path):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="PyChat – Offline Python Assistant desktop application."
+        description="NexaBot – Offline Python Assistant desktop application."
     )
     parser.add_argument(
         "--cli",

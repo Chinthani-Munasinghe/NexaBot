@@ -1,5 +1,5 @@
 """
-ChatbotEngine orchestrator for PyChat.
+ChatbotEngine orchestrator for NexaBot.
 Coordinates natural text preprocessing, intent matching, memory management,
 safe mathematical computation, and local JSON persistence.
 Guarantees 100% offline execution with zero network or cloud API dependencies.
@@ -20,12 +20,12 @@ from .calculator import SafeCalculator
 from .intents import IntentMatcher
 from .memory import ConversationMemory
 
-logger = logging.getLogger("PyChat.Engine")
+logger = logging.getLogger("NexaBot.Engine")
 
 
 class ChatbotEngine:
     """
-    Core engine for PyChat processing.
+    Core engine for NexaBot processing.
     Ensures complete offline execution with zero external network or API calls.
     """
 
@@ -189,7 +189,7 @@ class ChatbotEngine:
 
         if cmd == "/help":
             help_message = (
-                "🤖 PyChat - Offline Commands Guide:\n\n"
+                "🤖 NexaBot - Offline Commands Guide:\n\n"
                 "• /help           - Show this help reference\n"
                 "• /time           - Display current system time\n"
                 "• /date           - Display current system date\n"
@@ -244,7 +244,8 @@ class ChatbotEngine:
 
         if cmd == "/about":
             about_msg = (
-                "🤖 PyChat – Offline Python Assistant\n\n"
+                "🤖 NexaBot – Offline Python Assistant\n\n"
+                "Built by: Chinthani Munasinghe\n\n"
                 "A rule-based chatbot built using:\n"
                 "🐍 Python 3 Standard Library\n"
                 "🖥 Tkinter & ttk GUI Framework\n"
@@ -267,7 +268,7 @@ class ChatbotEngine:
 
         if cmd == "/exit":
             return {
-                "response": "Exiting PyChat. Goodbye!",
+                "response": "Exiting NexaBot. Goodbye!",
                 "intent": "command_exit",
                 "confidence": 1.0,
                 "is_command": True,

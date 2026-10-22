@@ -18,7 +18,7 @@
     "responses": [
       "Hello! How can I help you today? 🤖",
       "Hi there! Nice to meet you. What can I do for you today?",
-      "Hey! I'm PyChat, your offline assistant. What's on your mind?",
+      "Hey! I'm NexaBot, your offline assistant. What's on your mind?",
       "Greetings! Hope you are having a wonderful day. How can I assist you?",
       "Hello! Ready to assist you with offline calculations, questions, or conversation!"
     ],
@@ -51,7 +51,7 @@
       "Goodbye! Have a productive and wonderful day ahead! 👋",
       "See you later! Feel free to return whenever you need assistance.",
       "Farewell! Take care and happy coding!",
-      "Bye! PyChat is always here when you need offline assistance.",
+      "Bye! NexaBot is always here when you need offline assistance.",
       "Good night! Rest well and see you next time! 🌙"
     ],
     "keywords": [
@@ -123,22 +123,22 @@
       "do you have a name",
       "what should i call you",
       "identify yourself",
-      "pychat",
-      "py chat",
       "nexabot",
-      "nexa bot"
+      "nexa bot",
+      "pychat",
+      "py chat"
     ],
     "responses": [
-      "I'm PyChat, your offline Python assistant! 🤖",
-      "My name is PyChat! I run 100% locally on your machine without any external APIs.",
-      "You can call me PyChat! Built entirely with Python and Tkinter."
+      "I'm NexaBot, your offline Python assistant! 🤖",
+      "My name is NexaBot! I run 100% locally on your machine without any external APIs.",
+      "You can call me NexaBot! Built entirely with Python and Tkinter."
     ],
     "keywords": [
       "name",
       "who",
       "identity",
-      "pychat",
       "nexabot",
+      "pychat",
       "call"
     ]
   },
@@ -268,7 +268,7 @@
       "tell me what you can do"
     ],
     "responses": [
-      "PyChat capabilities include:\n1. 💬 Rule-Based Intent Detection & NLP\n2. 🧮 Safe AST Math Evaluation (no eval())\n3. 🕒 Live System Clock & Calendar Lookups\n4. 🧠 Session Memory (remembers your name)\n5. 📚 Dynamic Knowledge Expansion (teach new responses)\n6. 💾 Persistent Chat History in local JSON\n7. 🔒 Zero external API dependency – completely private & offline!"
+      "NexaBot capabilities include:\n1. 💬 Rule-Based Intent Detection & NLP\n2. 🧮 Safe AST Math Evaluation (no eval())\n3. 🕒 Live System Clock & Calendar Lookups\n4. 🧠 Session Memory (remembers your name)\n5. 📚 Dynamic Knowledge Expansion (teach new responses)\n6. 💾 Persistent Chat History in local JSON\n7. 🔒 Zero external API dependency – completely private & offline!"
     ],
     "keywords": [
       "capabilities",
@@ -280,24 +280,48 @@
   },
   "creator": {
     "patterns": [
+      "who build this",
+      "who built this",
+      "who build you",
+      "who built you",
+      "who made this",
       "who made you",
+      "who created this",
       "who created you",
       "who is your developer",
-      "who built you",
+      "who is your creator",
       "who is your author",
-      "who programmed you"
+      "who developed this",
+      "who developed you",
+      "who programmed this",
+      "who programmed you",
+      "who build nexabot",
+      "who built nexabot",
+      "who made nexabot",
+      "who created nexabot",
+      "who designed this",
+      "who designed you",
+      "who is chinthani munasinghe",
+      "creator",
+      "author",
+      "developer"
     ],
     "responses": [
-      "I was developed for a university software engineering project as an offline, rule-based desktop assistant using Python 3 and Tkinter! 🎓",
-      "I was built using Python standard library and Tkinter OOP architecture, designed specifically to demonstrate offline rule-based NLP without cloud APIs."
+      "Chinthani Munasinghe build this.",
+      "Chinthani Munasinghe build this! NexaBot was designed and developed by Chinthani Munasinghe as an offline Python assistant.",
+      "Chinthani Munasinghe build this offline assistant using Python 3 and Tkinter."
     ],
     "keywords": [
-      "made",
+      "build",
+      "built",
+      "creator",
       "created",
       "developer",
-      "built",
+      "made",
       "author",
-      "programmer"
+      "programmer",
+      "chinthani",
+      "munasinghe"
     ]
   },
   "about": {
@@ -311,7 +335,7 @@
       "what is this app"
     ],
     "responses": [
-      "PyChat is an offline desktop assistant built with Python 3 and Tkinter. It uses rule-based NLP, pattern matching, token overlap scoring, and local JSON storage. It requires zero API keys and zero internet access! 🔒"
+      "NexaBot is an offline desktop assistant built with Python 3 and Tkinter. Developed by Chinthani Munasinghe, it uses rule-based NLP, pattern matching, token overlap scoring, and local JSON storage. It requires zero API keys and zero internet access! 🔒"
     ],
     "keywords": [
       "about",
