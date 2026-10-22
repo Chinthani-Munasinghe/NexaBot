@@ -1,5 +1,5 @@
 """
-Main Tkinter application window for PyChat.
+Main Tkinter application window for NexaBot.
 Implements modern desktop sidebar navigation, responsive chat canvas,
 modal dialogs (About, Settings, History, Teach), quick command chips,
 and smooth local typing interaction.
@@ -18,7 +18,7 @@ from .styles import DARK_THEME, FONTS, LIGHT_THEME, THEME
 
 class ChatApplication(tk.Tk):
     """
-    Top-level modern desktop application window for PyChat – Offline Python Assistant.
+    Top-level modern desktop application window for NexaBot – Offline Python Assistant.
     """
 
     def __init__(self, data_dir: Path):

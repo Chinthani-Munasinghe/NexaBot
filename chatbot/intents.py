@@ -1,5 +1,5 @@
 """
-Intent matching and local knowledge base management for PyChat.
+Intent matching and local knowledge base management for NexaBot.
 Performs deterministic, rule-based NLP using token overlap, pattern matching,
 and keyword scoring. Completely offline with zero cloud API dependency.
 """

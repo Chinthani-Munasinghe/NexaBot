@@ -1,5 +1,5 @@
 """
-Automated GUI smoke tests for Tkinter components of PyChat.
+Automated GUI smoke tests for Tkinter components of NexaBot.
 Tests window instantiation, sidebar navigation, empty-state,
 message rendering, dialog creation, and responsive resolution adjustments.
 """
@@ -23,7 +23,7 @@ class TestChatGUI(unittest.TestCase):
             pass
 
     def test_window_properties_and_sidebar(self):
-        self.assertIn("PyChat", self.app.title())
+        self.assertIn("NexaBot", self.app.title())
         self.assertIsNotNone(self.app.sidebar_frame)
         self.assertIsNotNone(self.app.chat_view)
         self.assertIsNotNone(self.app.entry)
@@ -38,7 +38,7 @@ class TestChatGUI(unittest.TestCase):
         # Empty state should be hidden after first message
         self.assertIsNone(self.app.chat_view._empty_state_frame)
 
-        self.app.chat_view.add_bot_message("Hello from PyChat!")
+        self.app.chat_view.add_bot_message("Hello from NexaBot!")
         self.app.update_idletasks()
 
         self.app.chat_view.show_typing_indicator()

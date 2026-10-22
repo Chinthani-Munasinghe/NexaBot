@@ -1,5 +1,5 @@
 """
-Automated unit tests for PyChat – Offline Python Assistant.
+Automated unit tests for NexaBot – Offline Python Assistant.
 Tests text normalization, safe calculation, session memory, intent matching,
 and the full ChatbotEngine pipeline.
 """
@@ -177,12 +177,12 @@ class TestChatbotEngine(unittest.TestCase):
         # who are you?
         res2 = self.engine.process_message("who are you?")
         self.assertEqual(res2["intent"], "bot_name")
-        self.assertIn("PyChat", res2["response"])
+        self.assertIn("NexaBot", res2["response"])
 
         # what is your name?
         res3 = self.engine.process_message("what is your name?")
         self.assertEqual(res3["intent"], "bot_name")
-        self.assertIn("PyChat", res3["response"])
+        self.assertIn("NexaBot", res3["response"])
 
         # what can you do?
         res4 = self.engine.process_message("what can you do?")
@@ -263,7 +263,7 @@ class TestChatbotEngine(unittest.TestCase):
         # /about
         res_about = self.engine.process_message("/about")
         self.assertEqual(res_about["action"], "about")
-        self.assertIn("PyChat", res_about["response"])
+        self.assertIn("NexaBot", res_about["response"])
 
         # /exit
         res_exit = self.engine.process_message("/exit")
@@ -273,6 +273,22 @@ class TestChatbotEngine(unittest.TestCase):
         res_calc = self.engine.process_message("/calc 100 / 4")
         self.assertTrue(res_calc["is_command"])
         self.assertIn("25", res_calc["response"])
+
+    def test_creator_intent(self):
+        # Query: who build this
+        res1 = self.engine.process_message("who build this")
+        self.assertEqual(res1["intent"], "creator")
+        self.assertIn("Chinthani Munasinghe build this", res1["response"])
+
+        # Query: who built this
+        res2 = self.engine.process_message("who built this")
+        self.assertEqual(res2["intent"], "creator")
+        self.assertIn("Chinthani Munasinghe build this", res2["response"])
+
+        # Query: who build you
+        res3 = self.engine.process_message("who build you")
+        self.assertEqual(res3["intent"], "creator")
+        self.assertIn("Chinthani Munasinghe", res3["response"])
 
     def test_smart_fallback(self):
         res = self.engine.process_message("abracadabra non-existent phrase 987")

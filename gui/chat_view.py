@@ -1,5 +1,5 @@
 """
-ChatView component implementing scrollable chat bubble rendering for PyChat.
+ChatView component implementing scrollable chat bubble rendering for NexaBot.
 Supports distinct visual styling for User, Bot, and System messages,
 smooth mousewheel scrolling, responsive text wrapping, empty state display,
 and local typing indicators.
@@ -16,7 +16,7 @@ from .styles import FONTS, THEME
 
 class ChatView(tk.Frame):
     """
-    Scrollable canvas-based message display for PyChat.
+    Scrollable canvas-based message display for NexaBot.
     Renders card-like message bubbles with timestamps, avatars,
     responsive reflow, and an attractive empty state.
     """
@@ -129,7 +129,7 @@ class ChatView(tk.Frame):
         # Welcome Title
         title_lbl = tk.Label(
             card,
-            text="Welcome to PyChat",
+            text="Welcome to NexaBot",
             bg=THEME["empty_bg"],
             fg=THEME["empty_title_fg"],
             font=FONTS["empty_title"],
@@ -314,7 +314,7 @@ class ChatView(tk.Frame):
 
         avatar_lbl = tk.Label(
             header,
-            text="🤖 PyChat",
+            text="🤖 NexaBot",
             bg=THEME["chat_bg"],
             fg=THEME["typing_fg"],
             font=FONTS["header_badge"],
@@ -371,7 +371,7 @@ class ChatView(tk.Frame):
         self.scroll_to_bottom()
 
     def show_typing_indicator(self):
-        """Displays a clean '🤖 PyChat is thinking...' indicator."""
+        """Displays a clean '🤖 NexaBot is thinking...' indicator."""
         if self._typing_frame is not None:
             return
 
@@ -392,7 +392,7 @@ class ChatView(tk.Frame):
 
         lbl = tk.Label(
             pill,
-            text="🤖 PyChat is thinking...",
+            text="🤖 NexaBot is thinking...",
             bg=THEME["surface_bg"],
             fg=THEME["typing_fg"],
             font=FONTS["typing"],

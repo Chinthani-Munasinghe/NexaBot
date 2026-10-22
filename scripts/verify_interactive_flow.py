@@ -22,7 +22,7 @@ def main():
     data_dir = base_dir / "data"
 
     print("=" * 70)
-    print("🤖 PyChat Verification Suite – Testing All Required Demonstration Scenarios")
+    print("🤖 NexaBot Verification Suite – Testing All Required Demonstration Scenarios")
     print("=" * 70)
 
     engine = ChatbotEngine(data_dir)
@@ -41,6 +41,8 @@ def main():
         ("Conversation", "how are you?"),
         ("Identity", "who are you?"),
         ("Identity", "what is your name?"),
+        ("Identity", "who build this"),
+        ("Identity", "who built this"),
         ("Capabilities", "what can you do?"),
 
         # 3. Session Memory Flow (Phase 8)
@@ -78,7 +80,7 @@ def main():
         res = engine.process_message(query)
         print(f"\n[Category: {category}]")
         print(f"👤 User: {query}")
-        print(f"🤖 PyChat ({res['intent']} | conf={res['confidence']:.2f}):")
+        print(f"🤖 NexaBot ({res['intent']} | conf={res['confidence']:.2f}):")
         print(f"   {res['response']}")
 
     print("\n" + "=" * 70)

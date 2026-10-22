@@ -1,5 +1,5 @@
 @echo off
-title PyChat - CLI Terminal Mode
+title NexaBot - CLI Terminal Mode
 
 :: Add common user python directories to PATH if present
 if exist "%LOCALAPPDATA%\Programs\Python\Python312" (
@@ -20,7 +20,7 @@ if errorlevel 1 (
         goto :end
     )
     echo.
-    echo An error occurred while running PyChat CLI.
+    echo An error occurred while running NexaBot CLI.
     pause
 )
 

@@ -1,5 +1,5 @@
 """
-Session memory management for PyChat.
+Session memory management for NexaBot.
 Maintains user identity, preferences, and session context locally.
 No data leaves the user's computer.
 """

@@ -1,5 +1,5 @@
 """
-Style definitions, color palettes, and typography configurations for PyChat.
+Style definitions, color palettes, and typography configurations for NexaBot.
 Designed for a sleek, modern desktop user interface using standard Tkinter / ttk.
 Supports dark mode by default with light theme capability.
 """
